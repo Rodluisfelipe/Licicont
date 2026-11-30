@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { motion, useInView, AnimatePresence } from 'motion/react';
 import { Plus, Minus } from 'lucide-react';
+import { WA_DISPLAY } from '@/lib/whatsapp';
 
 const FAQS = [
   {
@@ -31,7 +32,7 @@ const FAQS = [
   {
     question: '¿Cómo empiezo a trabajar con LICICONT?',
     answer:
-      'Escríbeme por WhatsApp al +57 302 380 5967. Te contactaré para una reunión de diagnóstico gratuita donde evaluaremos juntos tu potencial en contratación estatal y diseñaré una estrategia a tu medida.',
+      `Escríbeme por WhatsApp al ${WA_DISPLAY}. Te contactaré para una reunión de diagnóstico gratuita donde evaluaremos juntos tu potencial en contratación estatal y diseñaré una estrategia a tu medida.`,
   },
 ];
 

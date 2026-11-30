@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Compass, MessageCircle } from 'lucide-react';
 import { useHaptics } from '@/hooks/useHaptics';
-
-const WA_LINK = 'https://wa.me/573023805967';
+import { WA_LINK } from '@/lib/whatsapp';
 
 export default function FloatingCTA({ onContact }: { onContact: () => void }) {
   const { haptic } = useHaptics();

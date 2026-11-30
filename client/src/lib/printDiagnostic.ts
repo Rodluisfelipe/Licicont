@@ -9,7 +9,7 @@
 
 import type { Recommendation } from '@/lib/recommendation';
 import type { LeadContact } from '@/lib/whatsapp';
-import { CONTACT_EMAIL } from '@/lib/whatsapp';
+import { CONTACT_EMAIL, WA_DISPLAY } from '@/lib/whatsapp';
 
 /** El contenido lo escribe el visitante: se escapa antes de inyectarlo. */
 function escapeHtml(value: string): string {
@@ -172,7 +172,7 @@ export function buildDiagnosticHtml(
   </div>
 
   <footer>
-    Andrés Beltrán Mora · Licicont · WhatsApp +57 302 380 5967 · ${CONTACT_EMAIL} · licicont.me
+    Andrés Beltrán Mora · Licicont · WhatsApp ${WA_DISPLAY} · ${CONTACT_EMAIL} · licicont.me
     ${shareUrl ? `<br>Vuelve a tu diagnóstico: <a href="${escapeHtml(shareUrl)}">${escapeHtml(shareUrl)}</a>` : ''}
   </footer>
 </body>

@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Compass, MessageCircle, Phone } from 'lucide-react';
+import { WA_DISPLAY, WA_LINK } from '@/lib/whatsapp';
 
 export default function CTASection({ onContact }: { onContact: () => void }) {
   return (
@@ -42,13 +43,13 @@ export default function CTASection({ onContact }: { onContact: () => void }) {
               Escríbeme por WhatsApp
             </button>
             <a
-              href="https://wa.me/573023805967"
+              href={WA_LINK}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-lg text-white/70 hover:text-gold-light"
             >
               <Phone className="h-4 w-4" />
-              +57 302 380 5967
+              {WA_DISPLAY}
             </a>
           </div>
 

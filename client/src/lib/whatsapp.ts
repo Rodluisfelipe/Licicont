@@ -1,6 +1,10 @@
 import type { Recommendation } from '@/lib/recommendation';
 
-export const WA_PHONE = '573023805967';
+/** Número de contacto de Licicont: se cambia solo aquí. */
+export const WA_PHONE = '573143135355';
+export const WA_DISPLAY = '+57 314 313 5355';
+export const WA_DISPLAY_SHORT = '314 313 5355';
+export const WA_LINK = `https://wa.me/${WA_PHONE}`;
 export const CONTACT_EMAIL = 'licitacionesycontratas@gmail.com';
 
 export interface LeadContact {

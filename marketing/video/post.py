@@ -377,7 +377,7 @@ def outro_frame(f):
         d.text((W / 2 - d.textlength(tx, font=ft) / 2, by + bh / 2 - 36 * t2 * pulse), tx, font=ft, fill=(255, 255, 255, 255))
     t3 = ease_out(ramp(f, 72, 86))
     f1, f2 = font(42, 500), font(42, 750)
-    a, b = 'WhatsApp  ', '+57 302 380 5967'
+    a, b = 'WhatsApp  ', '+57 314 313 5355'
     x = W / 2 - (d.textlength(a, font=f1) + d.textlength(b, font=f2)) / 2; y = 1580 + (1 - t3) * 20
     d.text((x, y), a, font=f1, fill=(74, 85, 104, int(255 * t3)))
     d.text((x + d.textlength(a, font=f1), y), b, font=f2, fill=NAVY + (int(255 * t3),))

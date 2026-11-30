@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, MessageCircle, Compass, Phone, ChevronRight } from 'lucide-react';
 import { useHaptics } from '@/hooks/useHaptics';
+import { WA_DISPLAY, WA_DISPLAY_SHORT, WA_LINK } from '@/lib/whatsapp';
 
 const NAV_LINKS = [
   { label: 'Sobre Mí', href: '#sobre-mi' },
@@ -11,7 +12,6 @@ const NAV_LINKS = [
   { label: 'Preguntas', href: '#faq' },
 ];
 
-const WA_LINK = 'https://wa.me/573023805967';
 
 export default function Navbar({ onContact }: { onContact: () => void }) {
   const [scrolled, setScrolled] = useState(false);
@@ -146,7 +146,7 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
               className="btn btn-ghost hidden text-sm xl:inline-flex"
             >
               <Phone className="h-3.5 w-3.5" />
-              302 380 5967
+              {WA_DISPLAY_SHORT}
             </a>
             <button
               onClick={goToDiagnostic}
@@ -257,7 +257,7 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
                     className="btn btn-ghost w-full py-3"
                   >
                     <Phone className="h-4 w-4" />
-                    +57 302 380 5967
+                    {WA_DISPLAY}
                   </a>
                 </div>
               </nav>

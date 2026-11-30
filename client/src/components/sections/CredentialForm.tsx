@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, MessageCircle, Shield, ArrowRight, ArrowLeft } from 'lucide-react';
+import { WA_PHONE } from '@/lib/whatsapp';
 
 interface CredentialFormProps {
   isOpen: boolean;
@@ -44,8 +45,6 @@ const STEPS = [
   { title: '¿Cuál es tu empresa?', subtitle: 'Datos de la compañía' },
   { title: '¿Con quién hablamos?', subtitle: 'Tus datos de contacto' },
 ];
-
-const WA_PHONE = '573023805967';
 
 function buildWhatsAppUrl(form: FormData): string {
   const msg = [

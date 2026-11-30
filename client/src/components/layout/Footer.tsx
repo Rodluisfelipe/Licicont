@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { SERVICES } from '@/data/services';
+import { WA_DISPLAY, WA_LINK } from '@/lib/whatsapp';
 
 /** El footer navega de verdad: cada enlace lleva a su sección. */
 const LINKS: Record<string, { label: string; href: string }[]> = {
@@ -45,9 +46,9 @@ export default function Footer() {
                 <Mail className="h-4 w-4 text-gold" />
                 licitacionesycontratas@gmail.com
               </a>
-              <a href="https://wa.me/573023805967" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-1 text-sm text-white/60 transition-colors hover:text-gold">
+              <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 py-1 text-sm text-white/60 transition-colors hover:text-gold">
                 <Phone className="h-4 w-4 text-gold" />
-                +57 302 380 5967
+                {WA_DISPLAY}
               </a>
             </div>
           </div>
@@ -82,7 +83,7 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-5">
             <a
-              href="https://wa.me/573023805967"
+              href={WA_LINK}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block py-2 text-xs text-white/40 transition-colors hover:text-gold"
