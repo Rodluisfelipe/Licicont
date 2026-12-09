@@ -30,8 +30,8 @@ const PROJECTS: { title: string; entity?: string; sector: string }[] = [
 ];
 
 /** Logo de un aliado; mientras no haya archivo de imagen se muestra su nombre. */
-function PartnerLogo({ name, src }: { name: string; src?: string }) {
-  if (src) return <img src={src} alt={name} className="h-9 w-auto sm:h-10" loading="lazy" decoding="async" />;
+function PartnerLogo({ name, src, className = 'h-9 sm:h-10' }: { name: string; src?: string; className?: string }) {
+  if (src) return <img src={src} alt={name} className={`${className} w-auto`} loading="lazy" decoding="async" />;
   return <span className="text-lg font-bold tracking-tight whitespace-nowrap text-primary sm:text-xl">{name}</span>;
 }
 
@@ -81,7 +81,7 @@ export default function TestimonialsSection() {
               <p className="mt-4 text-xs text-white/50">Webinar en vivo · 8 de diciembre de 2026</p>
             </div>
             <div className="flex shrink-0 items-center justify-center gap-5 rounded-lg bg-white px-6 py-4 shadow-md">
-              <PartnerLogo name="TD SYNNEX" />
+              <PartnerLogo name="TD SYNNEX" src="/partners/td-synnex.webp" className="h-7 sm:h-8" />
               <span className="h-8 w-px bg-border" aria-hidden="true" />
               <PartnerLogo name="AWS" src="/partners/aws.webp" />
             </div>
