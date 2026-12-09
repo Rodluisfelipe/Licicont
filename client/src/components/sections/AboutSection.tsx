@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useInView, AnimatePresence } from 'motion/react';
 import Parallax from '@/components/motion/Parallax';
 import RevealText from '@/components/motion/RevealText';
-import { CheckCircle, ChevronDown, Compass, MessageCircle } from 'lucide-react';
+import { CheckCircle, ChevronDown, Compass, MessageCircle, Mic } from 'lucide-react';
 
 /** Credenciales de un vistazo, antes de que nadie lea un párrafo. */
 const CREDENTIALS = [
@@ -91,6 +91,18 @@ export default function AboutSection({ onContact }: { onContact: () => void }) {
                 </div>
               ))}
             </div>
+
+            {/* Conferencia: autoridad de un vistazo */}
+            <a
+              href="#trayectoria"
+              className="mt-3 flex items-center gap-3 rounded-lg border border-gold/30 bg-gold/5 px-4 py-3 text-sm text-primary transition-colors hover:border-gold/60"
+            >
+              <Mic className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.75} />
+              <span className="min-w-0">
+                <strong className="font-semibold">Conferencista invitado</strong> en el webinar de TD SYNNEX para los
+                canales de AWS
+              </span>
+            </a>
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-text-secondary">
               <p>
