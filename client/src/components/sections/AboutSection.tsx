@@ -94,7 +94,7 @@ export default function AboutSection({ onContact }: { onContact: () => void }) {
 
             {/* Conferencia: autoridad de un vistazo */}
             <a
-              href="#trayectoria"
+              href="#conferencia"
               className="mt-3 flex items-center gap-3 rounded-lg border border-gold/30 bg-gold/5 px-4 py-3 text-sm text-primary transition-colors hover:border-gold/60"
             >
               <Mic className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.75} />

@@ -62,7 +62,8 @@ export default function TestimonialsSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="relative mb-10 overflow-hidden rounded-xl bg-primary p-6 text-white shadow-lg sm:p-8"
+          id="conferencia"
+          className="relative mb-10 scroll-mt-24 overflow-hidden rounded-xl bg-primary p-6 text-white shadow-lg sm:p-8"
         >
           <div className="grid-texture pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">

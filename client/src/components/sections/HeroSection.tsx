@@ -73,6 +73,35 @@ export default function HeroSection({ onContact }: { onContact: () => void }) {
 
       <div className="mx-auto max-w-7xl px-6">
         <motion.div style={motionStyle} className="mx-auto max-w-3xl text-center">
+          {/* Novedad del mes: lo primero que se ve al entrar */}
+          <motion.a
+            href="#conferencia"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: DURATION.base, ease: EASE_OUT }}
+            className="group mx-auto mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border border-gold/40 bg-white py-1.5 pr-3.5 pl-1.5 text-left shadow-sm transition-colors hover:border-gold sm:gap-3 sm:pr-4"
+          >
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-white uppercase">
+              <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-light opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold-light" />
+              </span>
+              Nuevo
+            </span>
+            <span className="hidden shrink-0 items-center gap-2 min-[420px]:flex">
+              <img src="/partners/td-synnex.webp" alt="TD SYNNEX" className="h-3.5 w-auto" decoding="async" />
+              <span className="h-3.5 w-px bg-border" aria-hidden="true" />
+              <img src="/partners/aws.webp" alt="AWS" className="h-4 w-auto" decoding="async" />
+            </span>
+            <span className="min-w-0 text-xs leading-snug font-medium text-primary sm:text-[13px]">
+              <span className="min-[420px]:hidden">Conferencista invitado de TD SYNNEX para los canales de AWS</span>
+              <span className="hidden min-[420px]:inline">Conferencista invitado para los canales de AWS</span>
+            </span>
+            <span className="shrink-0 text-gold transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+              →
+            </span>
+          </motion.a>
+
           {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
