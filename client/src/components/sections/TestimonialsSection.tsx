@@ -31,7 +31,7 @@ const PROJECTS: { title: string; entity?: string; sector: string }[] = [
 
 /** Logo de un aliado; mientras no haya archivo de imagen se muestra su nombre. */
 function PartnerLogo({ name, src }: { name: string; src?: string }) {
-  if (src) return <img src={src} alt={name} className="h-8 w-auto sm:h-9" loading="lazy" decoding="async" />;
+  if (src) return <img src={src} alt={name} className="h-9 w-auto sm:h-10" loading="lazy" decoding="async" />;
   return <span className="text-lg font-bold tracking-tight whitespace-nowrap text-primary sm:text-xl">{name}</span>;
 }
 
@@ -83,7 +83,7 @@ export default function TestimonialsSection() {
             <div className="flex shrink-0 items-center justify-center gap-5 rounded-lg bg-white px-6 py-4 shadow-md">
               <PartnerLogo name="TD SYNNEX" />
               <span className="h-8 w-px bg-border" aria-hidden="true" />
-              <PartnerLogo name="AWS" />
+              <PartnerLogo name="AWS" src="/partners/aws.webp" />
             </div>
           </div>
         </motion.article>
