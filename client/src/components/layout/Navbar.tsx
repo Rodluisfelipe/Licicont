@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, MessageCircle, Compass, Phone, ChevronRight } from 'lucide-react';
 import { useHaptics } from '@/hooks/useHaptics';
 import { WA_DISPLAY, WA_DISPLAY_SHORT, WA_LINK } from '@/lib/whatsapp';
+import { goToSection } from '@/lib/navigation';
 
 const NAV_LINKS = [
   { label: 'Sobre Mí', href: '#sobre-mi' },
@@ -65,14 +66,13 @@ export default function Navbar({ onContact }: { onContact: () => void }) {
   const handleNavClick = (href: string) => {
     haptic('select');
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    goToSection(href);
   };
 
   const goToDiagnostic = () => {
     haptic('step');
     setMobileOpen(false);
-    document.querySelector('#diagnostico')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    goToSection('#diagnostico');
   };
 
   const toggleMenu = () => {

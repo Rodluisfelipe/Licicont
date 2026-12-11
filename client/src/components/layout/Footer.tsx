@@ -4,12 +4,13 @@ import { WA_DISPLAY, WA_LINK } from '@/lib/whatsapp';
 
 /** El footer navega de verdad: cada enlace lleva a su sección. */
 const LINKS: Record<string, { label: string; href: string }[]> = {
-  Servicios: SERVICES.map((s) => ({ label: s.name, href: '#planes' })),
+  Servicios: SERVICES.map((s) => ({ label: s.name, href: '/#planes' })),
   'Empieza aquí': [
-    { label: 'Diagnóstico gratuito', href: '#diagnostico' },
-    { label: 'Cómo trabajo', href: '#proceso' },
-    { label: 'Trayectoria', href: '#trayectoria' },
-    { label: 'Preguntas frecuentes', href: '#faq' },
+    { label: 'Asesor en licitaciones', href: '/asesor-licitaciones' },
+    { label: 'Diagnóstico gratuito', href: '/#diagnostico' },
+    { label: 'Cómo trabajo', href: '/#proceso' },
+    { label: 'Trayectoria', href: '/#trayectoria' },
+    { label: 'Preguntas frecuentes', href: '/#faq' },
   ],
 };
 

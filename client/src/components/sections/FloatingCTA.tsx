@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Compass, MessageCircle } from 'lucide-react';
 import { useHaptics } from '@/hooks/useHaptics';
 import { WA_LINK } from '@/lib/whatsapp';
+import { goToSection } from '@/lib/navigation';
 
 export default function FloatingCTA({ onContact }: { onContact: () => void }) {
   const { haptic } = useHaptics();
@@ -43,8 +44,7 @@ export default function FloatingCTA({ onContact }: { onContact: () => void }) {
               <button
                 onClick={() => {
                   haptic('step');
-                  const el = document.querySelector('#diagnostico');
-                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  goToSection('#diagnostico');
                 }}
                 className="btn btn-primary min-w-0 flex-1 py-3.5 max-[359px]:px-3 max-[359px]:text-sm"
               >

@@ -110,10 +110,7 @@ export default function HeroSection({ onContact }: { onContact: () => void }) {
             className="mb-5"
           >
             <span className="eyebrow eyebrow-center">
-              <span className="sm:hidden">Suministros · Obras · Tecnología · Tiquetes</span>
-              <span className="hidden sm:inline">
-                Suministros, obras civiles, tecnología, ferretería y tiquetes aéreos
-              </span>
+              Asesor en licitaciones públicas · Colombia
             </span>
           </motion.div>
 
@@ -156,7 +153,7 @@ export default function HeroSection({ onContact }: { onContact: () => void }) {
               Le vendo al Estado por ti — y cobro 1%, no 3%.
             </p>
             <p className="lede mt-3">
-              Estructuro y presento tus ofertas en SECOP II: papelería, aseo, cafetería,
+              Como asesor en licitaciones públicas, estructuro y presento tus ofertas en SECOP II: papelería, aseo, cafetería,
               tecnología, ferretería, tiquetes aéreos y obras civiles. +10 años y análisis
               financiero propio. La comisión solo la pagas cuando ganas.
             </p>
