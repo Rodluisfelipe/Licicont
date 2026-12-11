@@ -1,6 +1,7 @@
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ACCESOS, ACCESOS_WA_MESSAGE } from '@/data/accesos';
 import { SERVICES } from '@/data/services';
-import { WA_DISPLAY, WA_LINK } from '@/lib/whatsapp';
+import { WA_DISPLAY, WA_LINK, whatsappUrl } from '@/lib/whatsapp';
 
 /** El footer navega de verdad: cada enlace lleva a su sección. */
 const LINKS: Record<string, { label: string; href: string }[]> = {
@@ -21,7 +22,7 @@ export default function Footer() {
   return (
     <footer className="bg-primary pt-12 pb-24 md:pb-6">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="mb-5 inline-flex rounded-lg bg-white px-4 py-3">
@@ -73,6 +74,34 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+
+          {/* Accesos rápidos a plataformas oficiales */}
+          <div>
+            <h4 className="eyebrow eyebrow-light mb-4">Accesos rápidos</h4>
+            <ul className="space-y-0.5">
+              {ACCESOS.map((a) => (
+                <li key={a.href}>
+                  <a
+                    href={a.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 py-1.5 text-sm text-white/50 transition-colors hover:text-gold"
+                  >
+                    {a.label}
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={whatsappUrl(ACCESOS_WA_MESSAGE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 block text-sm leading-snug text-gold-light transition-colors hover:text-gold"
+            >
+              ¿Encontraste un proceso y no sabes si te conviene? Escríbeme y lo revisamos →
+            </a>
+          </div>
         </div>
 
         {/* Divider */}

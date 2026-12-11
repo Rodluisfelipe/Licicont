@@ -4,6 +4,7 @@ import Footer from '@/components/layout/Footer';
 import CredentialForm from '@/components/sections/CredentialForm';
 import FloatingCTA from '@/components/sections/FloatingCTA';
 import GuiaCard from '@/components/guias/GuiaCard';
+import AccesosRapidos from '@/components/sections/AccesosRapidos';
 import { GUIAS_META, GUIAS_RECIENTES } from '@/data/guias';
 
 /** Listado de guías (/guias). */
@@ -36,6 +37,7 @@ export default function GuiasPage() {
             ))}
           </div>
         </section>
+        <AccesosRapidos />
       </main>
       <Footer />
       <CredentialForm isOpen={isFormOpen} onClose={() => setIsFormOpen(false)} />
