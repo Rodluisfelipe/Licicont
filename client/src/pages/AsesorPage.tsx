@@ -4,6 +4,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CredentialForm from '@/components/sections/CredentialForm';
 import FloatingCTA from '@/components/sections/FloatingCTA';
+import VideoSection from '@/components/sections/VideoSection';
 import { SERVICES } from '@/data/services';
 import { ASESOR_FAQ, ASESOR_META, ASESOR_TASKS, ASESOR_WHEN } from '@/data/asesorPage';
 import { WA_LINK } from '@/lib/whatsapp';
@@ -78,6 +79,8 @@ export default function AsesorPage() {
             </ul>
           </div>
         </section>
+
+        <VideoSection />
 
         {/* Cómo trabajo y precios */}
         <section className="bg-bg-alt py-14 sm:py-16">
