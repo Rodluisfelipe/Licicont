@@ -150,12 +150,12 @@ export default function HeroSection({ onContact }: { onContact: () => void }) {
             className="mx-auto mt-6 max-w-xl"
           >
             <p className="text-lg font-semibold text-primary sm:text-xl">
-              Le vendo al Estado por ti — y cobro 1%, no 3%.
+              Te llevo de la oferta al contrato, sin errores que te saquen del proceso.
             </p>
             <p className="lede mt-3">
               Como asesor en licitaciones públicas, estructuro y presento tus ofertas en SECOP II: papelería, aseo, cafetería,
               tecnología, ferretería, tiquetes aéreos y obras civiles. +10 años y análisis
-              financiero propio. La comisión solo la pagas cuando ganas.
+              financiero propio.
             </p>
           </motion.div>
 
