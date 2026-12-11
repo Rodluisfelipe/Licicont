@@ -12,6 +12,7 @@ import ProcessSection from '@/components/sections/ProcessSection';
 import TickerSection from '@/components/sections/TickerSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import FAQSection from '@/components/sections/FAQSection';
+import GuiasSection from '@/components/sections/GuiasSection';
 import CTASection from '@/components/sections/CTASection';
 import CredentialForm from '@/components/sections/CredentialForm';
 import FloatingCTA from '@/components/sections/FloatingCTA';
@@ -34,6 +35,7 @@ export default function LandingPage() {
         <ProcessSection />
         <TickerSection />
         <TestimonialsSection />
+        <GuiasSection />
         <FAQSection />
         <CTASection onContact={openForm} />
       </main>

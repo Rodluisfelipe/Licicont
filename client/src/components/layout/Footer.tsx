@@ -7,6 +7,7 @@ const LINKS: Record<string, { label: string; href: string }[]> = {
   Servicios: SERVICES.map((s) => ({ label: s.name, href: '/#planes' })),
   'Empieza aquí': [
     { label: 'Asesor en licitaciones', href: '/asesor-licitaciones' },
+    { label: 'Guías', href: '/guias' },
     { label: 'Diagnóstico gratuito', href: '/#diagnostico' },
     { label: 'Cómo trabajo', href: '/#proceso' },
     { label: 'Trayectoria', href: '/#trayectoria' },

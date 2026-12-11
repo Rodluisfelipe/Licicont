@@ -14,7 +14,7 @@ const SITE = 'https://licicont.me';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const template = readFileSync(resolve(root, 'dist/index.html'), 'utf-8');
 
-const { render, EXTRA_PAGES } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href);
+const { render, EXTRA_PAGES, SITEMAP } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href);
 
 const marker = '<div id="root"></div>';
 if (!template.includes(marker)) {
@@ -59,7 +59,8 @@ for (const page of EXTRA_PAGES) {
   const match = html.match(ld);
   if (!match) throw new Error('No se encontraron los datos estructurados en la plantilla');
   const data = JSON.parse(match[1]);
-  data['@graph'] = data['@graph'].filter((n) => n['@type'] !== 'FAQPage');
+  // El video solo se declara en las páginas que lo muestran.
+  data['@graph'] = data['@graph'].filter((n) => n['@type'] !== 'FAQPage' && (page.video || n['@type'] !== 'VideoObject'));
   data['@graph'].push(
     {
       '@type': 'WebPage',
@@ -75,21 +76,35 @@ for (const page of EXTRA_PAGES) {
     {
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: page.breadcrumb, item: url },
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${url}#faq`,
-      mainEntity: page.faq.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      itemListElement: [{ name: 'Inicio', path: '/' }, ...page.crumbs].map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: `${SITE}${c.path}`,
       })),
     }
   );
+  if (page.faq.length) {
+    data['@graph'].push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    });
+  }
+  if (page.article) {
+    data['@graph'].push({
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: page.article.headline,
+      datePublished: page.article.datePublished,
+      dateModified: page.article.dateModified,
+      inLanguage: 'es-CO',
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+      author: { '@id': `${SITE}/#founder` },
+      publisher: { '@id': `${SITE}/#business` },
+      image: `${SITE}/logo.jpeg`,
+    });
+  }
   html = html.replace(ld, () => `<script type="application/ld+json">\n${JSON.stringify(data, null, 2)}\n    </script>`);
 
   const body = render(page.path);
@@ -98,6 +113,11 @@ for (const page of EXTRA_PAGES) {
   writeFileSync(resolve(dir, 'index.html'), html.replace(marker, () => `<div id="root">${body}</div>`), 'utf-8');
   console.log(`[prerender] ${page.path} → ${textLength(body)} caracteres de texto`);
 }
+
+// Sitemap generado en cada compilación: las páginas y guías nuevas entran solas.
+const urls = SITEMAP.map((u) => `  <url>\n    <loc>${SITE}${u.path}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n');
+writeFileSync(resolve(root, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'utf-8');
+console.log(`[prerender] sitemap.xml → ${SITEMAP.length} direcciones`);
 
 // El build de servidor es un artefacto intermedio.
 rmSync(resolve(root, 'dist-ssr'), { recursive: true, force: true });

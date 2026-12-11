@@ -7,6 +7,14 @@
     {
       "source": "/asesor-licitaciones",
       "destination": "/asesor-licitaciones/index.html"
+    },
+    {
+      "source": "/guias",
+      "destination": "/guias/index.html"
+    },
+    {
+      "source": "/guias/:slug",
+      "destination": "/guias/:slug/index.html"
     }
   ]
 }
