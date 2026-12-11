@@ -4,7 +4,7 @@ import { whatsappUrl } from '@/lib/whatsapp';
 
 /** Video promocional publicado en YouTube (canal @Licicont.27). */
 const PROMO_VIDEO = {
-  id: 'JRlkXmbe_Rs',
+  id: '1kECjRbkx30',
   title: '¿Licitar con el Estado es pura rosca?',
 };
 
