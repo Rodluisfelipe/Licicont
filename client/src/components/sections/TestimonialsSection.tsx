@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'motion/react';
 import SnapCarousel from '@/components/motion/SnapCarousel';
-import { Building2, Mic } from 'lucide-react';
+import { Building2 } from 'lucide-react';
 
 /** Procesos en los que Andrés participó. Sin valores individuales ni testimonios. */
 const PROJECTS: { title: string; entity?: string; sector: string }[] = [
@@ -29,12 +29,6 @@ const PROJECTS: { title: string; entity?: string; sector: string }[] = [
   },
 ];
 
-/** Logo de un aliado; mientras no haya archivo de imagen se muestra su nombre. */
-function PartnerLogo({ name, src, className = 'h-9 sm:h-10' }: { name: string; src?: string; className?: string }) {
-  if (src) return <img src={src} alt={name} className={`${className} w-auto`} loading="lazy" decoding="async" />;
-  return <span className="text-lg font-bold tracking-tight whitespace-nowrap text-primary sm:text-xl">{name}</span>;
-}
-
 export default function TestimonialsSection() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-60px' });
@@ -56,38 +50,6 @@ export default function TestimonialsSection() {
             en contratación pública.
           </p>
         </motion.div>
-
-        {/* Conferencia destacada: va antes de los proyectos */}
-        <motion.article
-          initial={{ opacity: 0, y: 16 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          id="conferencia"
-          className="relative mb-10 scroll-mt-24 overflow-hidden rounded-xl bg-primary p-6 text-white shadow-lg sm:p-8"
-        >
-          <div className="grid-texture pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
-            <div className="min-w-0">
-              <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-gold-light uppercase">
-                <Mic className="h-4 w-4" strokeWidth={1.75} />
-                Conferencista invitado
-              </span>
-              <h3 className="mt-3 text-xl leading-snug font-semibold text-balance sm:text-2xl">
-                TD SYNNEX · canales AWS
-              </h3>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-                Contratación estatal para canales de tecnología: Acuerdo Marco, evaluación de ofertas,
-                fichas técnicas e inteligencia artificial aplicada a licitaciones.
-              </p>
-              <p className="mt-4 text-xs text-white/50">Webinar en vivo · 8 de diciembre de 2026</p>
-            </div>
-            <div className="flex shrink-0 items-center justify-center gap-5 rounded-lg bg-white px-6 py-4 shadow-md">
-              <PartnerLogo name="TD SYNNEX" src="/partners/td-synnex.webp" className="h-7 sm:h-8" />
-              <span className="h-8 w-px bg-border" aria-hidden="true" />
-              <PartnerLogo name="AWS" src="/partners/aws.webp" />
-            </div>
-          </div>
-        </motion.article>
 
         {/* Escritorio: rejilla · Móvil: carrusel */}
         <SnapCarousel

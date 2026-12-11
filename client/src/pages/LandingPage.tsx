@@ -5,6 +5,7 @@ import HeroSection from '@/components/sections/HeroSection';
 import LogosSection from '@/components/sections/LogosSection';
 import AboutSection from '@/components/sections/AboutSection';
 import VideoSection from '@/components/sections/VideoSection';
+import ConferenceSection from '@/components/sections/ConferenceSection';
 import ServicesSection from '@/components/sections/ServicesSection';
 import DiagnosticSection from '@/components/diagnostic/DiagnosticSection';
 import PlansSection from '@/components/sections/PlansSection';
@@ -28,6 +29,7 @@ export default function LandingPage() {
         <HeroSection onContact={openForm} />
         <LogosSection />
         <AboutSection onContact={openForm} />
+        <ConferenceSection />
         <VideoSection />
         <DiagnosticSection />
         <PlansSection />
